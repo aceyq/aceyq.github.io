@@ -17,30 +17,37 @@
 <div class="tools2"><div id="mp"><button id="mpbtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="mppanel" aria-label="My music" title="My music"><i class="disc"></i></button><div id="mppanel" class="win"><header>On repeat</header><div class="pad" id="mpbox"></div></div></div><button class="icon-btn" id="theme" type="button"><i></i></button><button class="icon-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></div>
 <main id="view" tabindex="-1">
 <div class="head"><h1>Things I love</h1></div>
-<div class="room lead">
-  <section class="win w3"><header><i data-icon="dance"></i>Dance</header><div class="pad left"><h2>Dancing since age three</h2><p>I love performing, teaching, and the community that comes with it. As a dance coordinator for KOTX at UCSD, I teach choreography and help run rehearsals for more than 100 members. I also learn choreography for k-pop covers.</p></div></section>
-  <section class="win w3"><div class="pad shop"><div class="awning"></div><p class="signb" id="shopsign"></p><p class="shopsay">I test my own recipes here, and I’m learning cake decorating at my part-time job at 85°C Bakery Cafe.</p><div class="case" id="treats"></div></div></section>
-</div>
+<section class="win"><header><i data-icon="dance"></i>Dance</header><div class="pad dancer"><h2>Dancing since age three</h2><p>I love performing, teaching, and the community that comes with it. As a dance coordinator for KOTX at UCSD, I teach choreography and help run rehearsals for more than 100 members. I also learn choreography for k-pop covers.</p></div></section>
+<section class="win bakery" id="bakery" tabindex="-1" aria-labelledby="baket"><div class="bakein" id="bakes">
+  <div class="album" id="album" role="group" aria-roledescription="photo album" aria-label="Photos of Ace’s baking">
+    <div class="stack"><div id="bakeframe"></div><button class="turn prev" type="button" data-turn="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="turn next" type="button" data-turn="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="under"><div id="bakedots"></div><span id="bakecount" aria-live="polite"></span></div></div>
+  <div class="case" id="treats"></div>
+  <div class="baketext"><h2 id="baket">Baked by Ace</h2><p class="hand">from my little home bakery ♡</p><p id="bakeintro"></p><p id="bakelearn"></p>
+    <p class="pickrow"><button class="btn" id="pick" type="button"><i data-icon="paw"></i>Toffee’s Pick of the Day ♡</button><span id="picknote" role="status"></span></p>
+    <div class="ask"><a class="btn hot" id="bakeask" href="mailto:aceslilloaf@gmail.com?subject=Baking%20Inquiry">Baking inquiries</a><p><a id="bakemail" href="mailto:aceslilloaf@gmail.com">aceslilloaf@gmail.com</a><button class="textbtn" id="bakecopy" type="button"><span aria-live="polite">Copy email</span></button></p></div></div></div>
+  <div class="lane"><i class="tspot"></i></div>
+  <dialog id="bakebig" aria-label="Larger photo"><button class="close" type="button">Close</button><figure><img alt=""><figcaption></figcaption></figure><button class="turn prev" type="button" data-turn="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="turn next" type="button" data-turn="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></dialog></section>
 <section class="win blue" style="margin-top:26px"><header><i data-icon="music"></i>Currently listening</header><div class="music">
   <div class="tapeart"><div class="vinyl"></div></div>
   <div><h2>My songs on repeat</h2><p class="names" id="listening" style="justify-content:flex-start;margin:12px 0 14px"></p><div class="slot" id="deckplayer"></div></div>
 </div></section>
 <div class="room">
-  <section class="win cr"><header><i data-icon="puzzle"></i>Finish the puzzle</header><div class="pad" style="justify-content:center"><p>I get completely absorbed in puzzles. This one is quick: tap all three pieces.</p><div class="pieces" id="pieces"></div></div></section>
-  <section class="win"><header><i data-icon="star"></i>Watching</header><div class="pad"><div class="tv"><div class="screen" id="tv" aria-live="polite"></div><button class="dial" id="dial" type="button" aria-label="Change the channel"><i></i></button><span class="vents"></span></div><div class="names" id="shows"></div></div></section>
-  <section class="win blue"><header><i data-icon="gamepad"></i>Playing</header><div class="pad" style="justify-content:center"><div class="console"><div class="screen" id="game" aria-live="polite"></div><div class="keys"><span class="dpad"></span><span class="ab"><button type="button" id="btnb" aria-label="Previous game">B</button><button type="button" id="btna" aria-label="Next game">A</button></span></div></div><div class="names" id="games"></div></div></section>
+  <section class="win w3"><header><i data-icon="star"></i>Watching</header><div class="pad"><div class="tv"><div class="screen" id="tv" aria-live="polite"></div><button class="dial" id="dial" type="button" aria-label="Change the channel"><i></i></button><span class="vents"></span></div><div class="names" id="shows"></div></div></section>
+  <section class="win blue w3"><header><i data-icon="gamepad"></i>Playing</header><div class="pad" style="justify-content:center"><div class="console"><div class="screen" id="game" aria-live="polite"></div><div class="keys"><span class="dpad"></span><span class="ab"><button type="button" id="btnb" aria-label="Previous game">B</button><button type="button" id="btna" aria-label="Next game">A</button></span></div></div><div class="names" id="games"></div></div></section>
 </div>
-<section id="wallbox" hidden><h2 class="sub">Photos</h2><div class="wall" id="wall"></div></section>
 <section><h2 class="sub">Favorite artists</h2><ul class="vibes" id="artists"></ul></section>
 <div class="pandaspot"><button id="panda" type="button" aria-label="Something fluffy is hiding here"><i data-icon="panda"></i></button><span id="pandasay" aria-live="polite">You found me! Shhh</span>
 <section class="board"><h2>On my board right now</h2><ul id="now"></ul></section></div>
 <details class="win more"><summary><i data-icon="boba"></i><span>A few more little things</span></summary><div class="pad"><div id="deck"></div><div class="grid2"><div><h3 id="foodtitle"></h3><ul class="menu" id="foods"></ul></div><div><h3>Always down for a drink</h3><div class="cups" id="cups"></div></div></div></div></details></main>
 <footer><div class="foot"><span>Made with ♡ by Acelynn</span><p><a href="mailto:acelynnq036@gmail.com">Email</a><a href="https://www.linkedin.com/in/acelynn-qiao" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/aceyq" target="_blank" rel="noopener">GitHub</a></p><p class="opts"><button id="calm" type="button" aria-pressed="true">Turn animations off</button><button id="dogtoggle" type="button">Hide Toffee</button></p></div></footer>
-<div id="dogbox"><button id="dog" type="button" aria-label="Pet Toffee"><canvas></canvas><i id="hat" hidden></i></button><i class="zz">z</i><i class="zz">z</i><span id="tag" aria-hidden="true">Toffee</span><span id="bubble" role="status"></span><button id="bone" type="button" aria-label="Give Toffee a dog biscuit"></button></div>
+<div id="dogbox"><i id="pal" hidden></i><button id="dog" type="button" aria-label="Toffee the golden retriever. Open his menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="dogmenu"><canvas></canvas><i id="hat" hidden></i><i id="carry" hidden></i></button><i class="zz">z</i><i class="zz">z</i><i id="dream"></i><span id="tag" aria-hidden="true">Toffee</span><div id="bubble" role="status"></div></div>
+<div id="dogmenu" role="dialog" aria-labelledby="dogmenu-t" hidden></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="assets/data.js"></script>
 <script src="assets/art.js"></script>
 <script src="assets/scene.js"></script>
+<script src="assets/toffee.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

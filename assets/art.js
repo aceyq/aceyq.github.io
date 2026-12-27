@@ -45,6 +45,8 @@ ghost:["   kkkkkk   ","  kwwwwwwk  "," kwwwwwwwwk "," kwkkwwkkwk "," kwkkwwkkwk 
 siren:["  y      y  ","   y kk y   ","    kssk    ","   kswssk   ","   kswssk   "," y kssssk y ","   kssssk   ","  kkkkkkkk  ","  kllllllk  "," kkkkkkkkkk "],
 hat:["   kkkkkk   ","  kwwwwwwk  "," kwwwwwwwwk ","kwwwkwwkwwwk","kwwwkwwkwwwk"," kwwwwwwwwk ","  kwwwwwwk  ","  kwlwlwlk  ","  kkkkkkkk  ","  kwwwwwwk  ","  kkkkkkkk  "],
 flame:["     k      ","    kek     ","    keek    ","  k keeek   "," kekkeeeek  "," keekeyyeek "," keeeyyyyek "," keeyyywyek ","  keyywyyk  ","   kkkkkk   "],
+ball:["   kkkkkk   ","  kgggggwk  "," kgggggwggk ","kgggggwggggk","kggggwgggggk","kwwwwggggggk","kggggggggwwk","kgggggggwggk","kggggggwgggk"," kggggwgggk ","  kgggwggk  ","   kkkkkk   "],
+flower:["   kkkkk    ","  kpppppk   "," kkppsppkk  ","kppsyyyspppk","kpppyyyppppk"," kkpppppkk  ","  kppkppk   ","   kkgkk    ","    kgkgk   ","    kggk    ","    kgk     ","     k      "],
 panda:["  kk      kk  "," kwwk    kwwk "," kwaakkkkaawk "," kaaaaaaaaaak ","kaawwaaaawwaak","kaawkaaaakwaak","kawwaakkaawwak","kwwaawkkwaawwk"," kwwawwwwawwk ","  kkwwpswwkk  ","    kkkkkk    "],
 };
 const D = { o:"#6b3d2e", g:"#f3b562", l:"#ffe3ae", d:"#d58f42", k:"#33202a", p:"#ff7fa5", r:"#ff6f9f", w:"#fffaf2" };
@@ -57,6 +59,10 @@ const F = {
   sit: ["..........................","..........ooooo...........",".........ogggggo..........","........oddggkggoo........","........odddggggllko......","........odddggglllo.......","........oddogglloo........",".........ogrrrro..........","........oggggrlwo.........",".......ogggggglllo........","......oggggggglllo........",".....oggggggggllo.........","....odggggggoggo..........","oo..odgggggooggo..........","ogoodggggggooggo..........","ogggodgggggooggo..........",".ogloolllllooollo.........","..oooooooooooooo.........."],
   sleep: [...Array(9).fill("."), "......ooooooooo...........","....ooggggggggooooo.......","...ogggggggggggogggoo.....","..oggggggggggggoddgggoo...","..oggggggggggggodddkkgllko","..odggggggggggoodddggglllo","..odddgggggggogoodogglloo.","...olllllddddggloooooo....","....oooooooooooooo........"],
 };
+F.roll = F.stand.slice().reverse(); F.roll2 = F.walk1.slice().reverse();   // legs in the air
+F.tilt = F.sit.map((r, i) => i >= 1 && i <= 4 ? "." + r.slice(0, -1) : i === 5 ? r : r);
+F.sniff = F.stand.map((r, i, all) => { const cut = 13, up = all[i - 3] || ""; return (i < 13 ? (r + ".".repeat(27)).slice(0, cut) + (i >= 3 ? (up + ".".repeat(27)).slice(cut, 27) : ".".repeat(14)) : r); });
+F.stretch = ["..........................",".oo.......................","ogo.......................","ogo..oooooo...............",".ogoogggggggoo............","..oggggggggggggoo.........","..ogggggggggggggoo........","..odggggggggggggggo.ooooo.","..odgggggggggggggooggggggo","..odggoodgggggggoddggkggoo","..odgo...odgggggodddggglllko","..odgo.....odgggodddggglllo","..oggo.......oddgoddogglloo","..oggo........ooggoggggoo.","..ollo.......oggggggggo...","...oo........olllllllo....",".............ooooooooo...."];
 F.wag = [...wag, ...F.stand.slice(13)]; F.happy = F.sit.slice(); F.happy[5]="........oddgggpllo........"; F.happy[6]=".........oggoppoo........."; F.happy[7]=".........ogrrrro.........."; F.happy[11]=".oo..oggggggggllo........."; F.happy[12]="ogo.odgggggggoggo........."; F.happy[13]="ogloodgggggooggo.........."; F.happy[14]=".ogoodgggggooggo.........."; F.happy[15]="..oodggggggooggo.........."; 
 const draw = (rows, pal, px = 1) => {
   const w = Math.max(...rows.map(r => r.length)), c = document.createElement("canvas");

@@ -34,20 +34,38 @@ window.ACE = {
     { label: "Location",   text: "San Diego and the San Francisco Bay Area" },
     { label: "Availability", text: "Open to 2027 full-time and internship opportunities" },
   ],
-  funFacts: [
-    "I've been dancing since I was three",
-    "I'm surprisingly good at puzzles",
-    "Favorite character: Gloria from Modern Family",
-  ],
 
   /* PHOTOS: put the picture in assets/img, then add a line here. That's all!
-     The first one goes on the About page. The rest become a photo wall on the Interests page.
-     Example:  { src: "assets/img/recital.jpg", caption: "showtime!", alt: "Ace dancing on stage" },
+     The first one goes on the About page.
      Remove location data from phone photos first. */
   photos: [
     { src: "assets/img/ace-bench.jpg", caption: "Me and a LOT of flowers", alt: "Acelynn on a wooden bench in front of long rows of pink ranunculus flowers" },
-    { src: "assets/img/flowers.jpg", caption: "The view", alt: "Rows of pink flowers in a field" },
   ],
+
+  /* ---------- BAKED BY ACE ----------
+     To add a photo: put it in assets/img/baking, then copy the example line into photos.
+     caption  what it is, written on the Polaroid
+     alt      a short description for people who can't see the photo
+     focus    optional. Very tall or wide photos are trimmed slightly. This says which part to keep,
+              like "50% 30%" (left-right, top-bottom). The enlarged photo always shows everything.
+     The first photo is the one people see first. The Polaroid takes the shape of each photo by itself.
+     Example:  { src: "assets/img/baking/smores.webp", caption: "s’mores cookies", alt: "S’mores cookies on a cooling rack" },
+     Remove location data from phone photos first. */
+  baking: {
+    intro: "I’ve always loved baking and experimenting with new recipes, so I started a little home bakery of my own! Some of my favorites to make are s’mores cookies, brown butter chocolate chip cookies, and cheesecakes.",
+    learning: "I’m also learning cake decorating at my part-time job at 85°C Bakery Cafe.",
+    email: "aceslilloaf@gmail.com",
+    subject: "Baking Inquiry",
+    photos: [
+      { src: "assets/img/baking/chocolate-chip-cookies.webp", caption: "chocolate chip cookies", alt: "Chocolate chip cookies in an open white bakery box", focus: "50% 100%" },
+      { src: "assets/img/baking/apple-pie.webp", caption: "apple pie", alt: "A whole apple pie with a golden lattice crust", focus: "50% 60%" },
+      { src: "assets/img/baking/smores-cookies.webp", caption: "s’mores cookies", alt: "Six cookies with melted marshmallow and chocolate chips on a cooling rack" },
+      { src: "assets/img/baking/cheesecake-bars.webp", caption: "cheesecake bars", alt: "Cheesecake bars with a cinnamon-colored topping, one held up to show its layers", focus: "50% 45%" },
+      { src: "assets/img/baking/sprinkle-cookies.webp", caption: "white chocolate sprinkle cookies", alt: "Six cookies with white chocolate chips and colorful sprinkles on a cooling rack" },
+      { src: "assets/img/baking/crumble.webp", caption: "crumble, fresh from the oven", alt: "A square pan of golden crumble with glossy filling bubbling up at the edges", focus: "50% 55%" },
+      { src: "assets/img/baking/loaf.webp", caption: "a fresh-baked loaf", alt: "A golden loaf with a cracked top, still in its pan" },
+    ],
+  },
 
   /* ---------- INTERESTS ---------- */
   listening: ["joon", "bixby", "starfall"],
@@ -63,12 +81,12 @@ window.ACE = {
     { icon: "isle",   name: "Loftia" },
     { icon: "sprout", name: "Stardew Valley" },
   ],
+  // Little drawings shown in the bakery until there are photos
   bakery: [
     { icon: "cheesecake", name: "Cheesecake", note: "All-time favorite" },
     { icon: "smore",      name: "S’mores cookies", note: "Still experimenting" },
     { icon: "redvelvet",  name: "Red velvet cookies", note: "Still experimenting" },
   ],
-  bakerySign: "My little home bakery",
   foodTitle: "Honestly, any Chinese food",
   foods: [
     { icon: "egg",      name: "Chinese steamed egg" },
@@ -98,7 +116,25 @@ window.ACE = {
   /* ---------- TOFFEE ---------- */
   toffee: {
     name: "Toffee",
-    says: ["Woof!", "More pets please", "*tail wags*", "Is that a cookie?", "Hi hi hi!"],
+    hello: "Hi! I’m Toffee. Need help finding something?",
+    tour: "I know the way! Where to?",
+    play: "Yes! What are we playing?",
+    guide: {
+      resume: "Found it! ♡",
+      projects: "Come see what Ace has been building!",
+      contact: "I’ll deliver your message!",
+      bakery: "The bakery is this way!",
+      arrived: "Fresh from Ace’s kitchen ♡",
+    },
+    says: ["Woof!", "More pets please", "Is that a cookie?", "Hi hi hi!", "You’re my favorite visitor"],
+    belly: "Belly rubs!",
+    flower: "I picked this for you",
+    blossom: "Caught one!",
+    treats: ["Crunch crunch!", "Best biscuit ever", "Another one? No? Okay."],
+    fetch: ["Got it! Again?", "I brought it back!", "Did you see that catch?"],
+    panda: "Oh! This is my friend. She’s shy.",
+    thinking: "Sniff sniff… hmm…",
+    picks: ["This one’s my favorite today!", "Excellent choice, if I do say so myself.", "Five paws out of five!", "Fresh from Ace’s kitchen ♡", "I supervised the baking!", "For humans only, unfortunately…"],
     // number of pets: what he says when he gets there
     milestones: { 7: "Best friend unlocked!", 25: "A flower crown? For me?!", 50: "Zoomies!!!", 100: "100 pets! I’m royalty now" },
   },

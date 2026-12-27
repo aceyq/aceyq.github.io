@@ -27,19 +27,19 @@ const tabs = $$("#nav a[data-go]").map(a => a.dataset.go), pages = single ? Obje
 const parent = n => tabs.includes(n) ? n : "projects";       // case studies belong to Projects
 const reading = n => n !== "home" && n !== "interests";   // plain pages: no scenery effects, no Toffee, no music button
 if (single) $$("a[href$='.html']").forEach(a => (a.href = "#" + nameOf(a.getAttribute("href"))));
-let current = root.dataset.page, stop = [], token = 0;
+let current = root.dataset.page, stop = [], token = 0, then = null, bakes = null;
 async function getPage(name) {
   if (single) return { html: templates[name].innerHTML, title: templates[name].dataset.title };
   const r = await fetch(name === "home" ? "index.html" : name + ".html"); if (!r.ok) throw r.status;
   const d = new DOMParser().parseFromString(await r.text(), "text/html"); return { html: $("#view", d).innerHTML, title: d.title };
 }
-async function show(name, done) {
+async function show(name) {
   const mine = ++token; let p;
   try { p = await getPage(name); } catch { location.href = name === "home" ? "index.html" : name + ".html"; return; }
-  SCENE.wipe(() => { if (mine !== token) return; view.innerHTML = p.html; document.title = p.title; current = root.dataset.page = name; scrollTo(0, 0); mount(); view.focus({ preventScroll: true }); if (!calm) view.animate([{ opacity: 0 }, { opacity: 1 }], 220); if (done) done(); });
+  SCENE.wipe(() => { if (mine !== token) return; view.innerHTML = p.html; document.title = p.title; current = root.dataset.page = name; scrollTo(0, 0); mount(); view.focus({ preventScroll: true }); if (!calm) view.animate([{ opacity: 0 }, { opacity: 1 }], 220); const f = then; then = null; f?.(); });
 }
 document.addEventListener("click", e => {
-  const a = e.target.closest("a"); if (a?.target) closeMenu();
+  const a = e.target.closest("a"); if (a?.target) closeMenu(); if (e.defaultPrevented) return;
   if (a?.dataset.jump) { e.preventDefault(); const n = $("#" + a.dataset.jump); n.scrollIntoView({ behavior: calm ? "auto" : "smooth" }); n.focus({ preventScroll: true }); return; }
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button || a.target || a.hasAttribute("download")) return;
   const raw = a.getAttribute("href") || "", name = single ? raw.slice(1) : nameOf(raw);
@@ -56,50 +56,14 @@ const closeMenu = () => { nav.classList.remove("open"); menuBtn.setAttribute("ar
 menuBtn.onclick = () => menuBtn.setAttribute("aria-expanded", nav.classList.toggle("open"));
 addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 
-/* ---- Toffee ---- */
-const dog = (() => {
-  const T = A.toffee, box = $("#dogbox"), btn = $("#dog"), cv = $("canvas", btn), bub = $("#bubble"), tag = $("#tag"), hat = $("#hat"), bone = $("#bone"), c = cv.getContext("2d");
-  cv.width = 26; cv.height = 18; bone.innerHTML = ART.icon("bone");
-  const spot = () => current === "home" && innerWidth > 960 ? innerWidth / .8 - 150 : 20, GOALS = Object.keys(T.milestones).map(Number);
-  let hidden = load("ace-dog") === "off", x = -1, dir = 1, mode = "sit", until = 90, t = 0, jump = 0, pets = +load("ace-pets") || 0, hush, awake = 0, over = false, zoom = 0, away, hint;
-  const say = (s, ms = 2200) => { bub.textContent = s; place(); bub.classList.add("on"); clearTimeout(hush); hush = setTimeout(() => bub.classList.remove("on"), ms); };
-  // He keeps to the grass on the left, clear of the footer and every button.
-  const limit = () => innerWidth / .8 - 130;
-  const label = () => { tag.textContent = over && pets ? T.name + " ♡ " + pets : T.name; btn.setAttribute("aria-label", "Pet " + T.name + (pets ? ". Pets so far: " + pets : "")); };
-  const draw = n => { const s = ART.dog[n]; c.clearRect(0, 0, 26, 18); c.drawImage(s, 0, 18 - s.height);
-    const low = n === "sleep", sit = n === "sit" || n === "happy", hx = low ? 62 : sit ? 38 : 64, hy = low ? 33 : sit ? -10 : -13; hat.hidden = pets < 25; hat.style.left = (dir > 0 ? hx : 104 - hx - 32) + "px"; hat.style.top = hy + "px"; };
-  const wear = () => { hat.innerHTML = pets >= 100 ? '<svg viewBox="0 0 12 8" shape-rendering="crispEdges"><path fill="#6e4a63" d="M0 1h1v1h1v1h1v1h1V3h1V1h2v2h1v1h1V3h1V2h1V1h1v7H0z"/><path fill="#fbd983" d="M1 3h1v1h1v1h2V4h1V2v2h1v1h2V4h1V3h1v4H1z"/><path fill="#e0475f" d="M5 5h2v1H5z"/></svg>' : '<svg viewBox="0 0 12 6" shape-rendering="crispEdges"><path fill="#a3d3a6" d="M0 3h12v2H0z"/><path fill="#f58ba5" d="M1 1h2v1h1v2H3v1H1V4H0V2h1zM9 1h2v1h1v2h-1v1H9V4H8V2h1z"/><path fill="#fff" d="M5 0h2v1h1v2H7v1H5V3H4V1h1z"/><path fill="#fbd983" d="M1 2h2v2H1zM5 1h2v2H5zM9 2h2v2H9z"/></svg>'; };
-  function place() { const m = limit(); if (calm && !zoom) x = spot(); x = Math.max(8, Math.min(m, x)); box.style.transform = `translate(${Math.round(x)}px, ${-Math.round(jump > 0 ? Math.sin(jump / 14 * Math.PI) * 24 : 0)}px)`; cv.style.transform = `scaleX(${dir})`; box.classList.toggle("flip", x > m - 40 && m > 170);
-    const w = bub.offsetWidth;
-    const right = innerWidth / .8 - 14; bub.style.left = Math.min(8, right - x - w) + "px"; }
-  const step = () => { t++; if (jump > 0) jump--; box.classList.toggle("asleep", mode === "sleep" && !calm);
-    if (calm) { draw("sit"); place(); return; }
-    if (zoom > 0) { zoom--; x += dir * 15; const m = limit(); if (x >= m) { x = m; dir = -1; } if (x <= 8) { x = 8; dir = 1; } draw(t % 2 ? "walk1" : "walk2"); place(); return; }
-    if (over && mode !== "eat" && mode !== "happy") { mode = "wag"; until = t + 6; }
-    if (t > until) { mode = mode === "sleep" ? "sit" : "sleep"; until = t + (mode === "sleep" ? 420 : 160); }
-    if (x < 0) x = spot(); const far = x - spot(); if (Math.abs(far) > 4) { dir = far > 0 ? -1 : 1; x += dir * 3; draw(t % 4 < 2 ? "walk1" : "walk2"); place(); return; } dir = 1;   // after zoomies he trots back to his spot
-    if (mode === "happy" || mode === "eat") draw(t % 4 < 2 ? "happy" : "sit"); else if (mode === "wag") draw(t % 4 < 2 ? "stand" : "wag"); else draw(mode);
-    place(); };
-  setInterval(() => document.hidden || box.hidden || step(), 85);
-  const toggle = $("#dogtoggle");
-  const show = () => { const q = reading(current); box.hidden = hidden || q; toggle.hidden = q; x = spot(); toggle.textContent = (hidden ? "Show " : "Hide ") + T.name; };
-  toggle.onclick = () => { hidden = !hidden; save("ace-dog", hidden ? "off" : "on"); show(); };
-  const cheer = () => { mode = "happy"; until = t + 26; jump = calm ? 0 : 14; };
-  const near = v => { clearTimeout(away); if (v) { box.classList.add("near"); over = true; } else away = setTimeout(() => { box.classList.remove("near"); label(); }, 2600), over = false; label(); };
-  box.addEventListener("pointerenter", e => e.pointerType !== "touch" && near(true)); box.addEventListener("pointerleave", () => near(false));
-  box.addEventListener("focusin", () => near(true)); box.addEventListener("focusout", () => near(false));
-  btn.onclick = () => { pets++; save("ace-pets", pets); cheer(); wear(); box.classList.add("near"); label(); const [a, b] = mid(cv); SCENE.lift(a, b - 20, 6);
-    if (GOALS.includes(pets)) { say(T.milestones[pets], 3800); if (pets === 50) zoom = 70; if (pets === 100) SCENE.burst(a, b, 70); SCENE.rain(); }
-    else if (pets % 3 === 1) say(T.says[Math.floor(pets / 3) % T.says.length]); };
-  bone.onclick = () => { mode = "eat"; until = t + 34; const [a, b] = mid(cv); const treat = el("i", "drop"); treat.innerHTML = ART.icon("bone"); box.append(treat); setTimeout(() => { treat.remove(); SCENE.burst(a + dir * 24, b + 10, 14); say("crunch crunch!"); SCENE.lift(a, b - 16, 4); }, calm ? 0 : 620); };
-  wear(); label();
-  return { say, cheer, show, react() { mode = root.dataset.theme === "night" ? "sleep" : "sit"; until = t + 300; } };
-})();
+/* ---- Toffee: his code is in toffee.js ---- */
+function go(name, after) { if (name === current) return after?.(); then = after; if (single) location.hash = name; else { history.pushState({ name }, "", name === "home" ? "index.html" : name + ".html"); show(name); } }
+const dog = makeToffee({ $, el, ART, SCENE, A, save, load, go, gallery: () => bakes, state: { get page() { return current; }, get calm() { return calm; } } });
 
 /* ---- secret: type "ace" ---- */
 let typed = "";
-addEventListener("keydown", e => { typed = (typed + e.key.toLowerCase()).slice(-3); if (typed === "ace") { typed = ""; SCENE.rain(); dog.say("you found a secret!", 3400); dog.cheer(); $(".card")?.classList.add("shiny"); setTimeout(() => $(".card")?.classList.remove("shiny"), 6000); } });
-document.addEventListener("pointerdown", e => { const b = e.target.closest(".btn,.flip,.icon-btn,.treat,.cup,.names button,.ab button,.dial,.piece,.q summary"); if (b) SCENE.burst(e.clientX, e.clientY, 7); });
+addEventListener("keydown", e => { typed = (typed + e.key.toLowerCase()).slice(-3); if (typed === "ace") { typed = ""; SCENE.rain(); dog.cheer(); dog.say("You found a secret!", 3400); $(".card")?.classList.add("shiny"); setTimeout(() => $(".card")?.classList.remove("shiny"), 6000); } });
+document.addEventListener("pointerdown", e => { const b = e.target.closest(".btn,.flip,.icon-btn,.treat,.cup,.names button,.ab button,.dial,.q summary"); if (b) SCENE.burst(e.clientX, e.clientY, 7); });
 
 /* ---- 3D tilt used by the big card and the project cards ---- */
 function tilt(stage, card, { max = 16, idle = false, flip = false } = {}) {
@@ -145,34 +109,57 @@ const mounts = {
   },
   interests() {
     A.listening.forEach(n => $("#listening").append(el("span", "", n)));
-    const wall = A.photos.slice(1); if (wall.length) { $("#wallbox").hidden = false; wall.forEach(p => { const f = el("figure", "pola"), im = el("img"); im.src = p.src; im.alt = p.alt || ""; im.loading = "lazy"; f.append(im, el("figcaption", "", p.caption || "")); $("#wall").append(f); }); }
     A.artists.forEach((n, i) => { const p = pic("li", "pc " + ["pink", "sky", "cream", "red"][i % 4], ["star", "heart", "music"][i % 3], el("b", "", n)); $("#artists").append(p); });
     // the TV and the game console: pick from the list, or use their own buttons
     const pick = (items, screen, list, buttons) => { let at = 0; const set = (i, zap = true) => { at = (i + items.length) % items.length; const s = items[at]; screen.innerHTML = ART.icon(s.icon); screen.append(el("b", "", s.name)); screen.classList.toggle("dark", s.icon === "ghost"); if (zap && !calm) again(screen, "zap", 300); $$("button", list).forEach((b, k) => b.setAttribute("aria-pressed", k === at)); };
       items.forEach((s, i) => { const b = el("button", "", s.name); b.type = "button"; b.onclick = () => set(i); list.append(b); }); buttons.forEach(([b, d]) => (b.onclick = () => { set(at + d); const k = $("i", b); if (k) k.style.rotate = at * 60 + "deg"; })); set(0, false); };
     pick(A.watching, $("#tv"), $("#shows"), [[$("#dial"), 1]]); pick(A.playing, $("#game"), $("#games"), [[$("#btna"), 1], [$("#btnb"), -1]]);
-    $("#shopsign").textContent = A.bakerySign; $("#foodtitle").textContent = A.foodTitle;
-    A.bakery.forEach(b => { const n = pic("button", "treat", b.icon, el("span", "", b.name), el("small", "", b.note || "")); n.onclick = () => { again(n, "nom", 650); SCENE.lift(...mid(n), 4); }; $("#treats").append(n); });
+    $("#foodtitle").textContent = A.foodTitle; bakery();
     A.drinks.forEach(d => { const n = pic("button", "cup", d.icon, el("span", "", d.name)); n.onclick = () => again(n, "sip", 750); $("#cups").append(n); });
     A.foods.forEach(f => $("#foods").append(pic("li", "", f.icon, el("span", "", f.name))));
     A.now.filter(n => n.text).forEach((n, i) => { const li = pic("li", "", n.icon, el("b", "", n.label), el("span", "", (n.text))); li.style.setProperty("--r", [-2, 1.4, -1, 2][i % 4] + "deg"); $("#now").append(li); });
     A.interests.forEach((n, i) => { const b = el("button", "flip " + n.color); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.style.setProperty("--r", [-2.4, 1.6, -1, 2.2, -1.6][i % 5] + "deg"); const inn = el("span", "in"), f = el("span", "f"), k = el("span", "k"); f.innerHTML = ART.icon(n.icon); f.append(el("b", "", n.name)); k.append(el("b", "", n.name), el("span", "", n.back)); inn.append(f, k); b.append(inn); b.onclick = () => b.setAttribute("aria-pressed", b.classList.toggle("on")); $("#deck").append(b); });
     const panda = $("#panda"); if (load("ace-panda")) panda.classList.add("found");
     panda.onclick = () => { panda.classList.add("found"); save("ace-panda", "1"); const s = $("#pandasay"); s.classList.add("on"); setTimeout(() => s.classList.remove("on"), 3200); SCENE.lift(...mid(panda), 8); SCENE.rain(["#d0703f", "#fff0d9", "#ffb6cd"]); };
-    // Puzzle pieces: a knob on the right of each one fits a gap in the next.
-    const N = A.funFacts.length, tint = ["#ffc2d5", "#c5e3fb", "#ffeed3", "#f5a3b1"];
-    A.funFacts.forEach((f, i) => { const b = el("button", "piece"), knob = i < N - 1 ? "V38C100 38 99 32 107 32C118 32 122 40 122 50S118 68 107 68C99 68 100 62 100 62" : "", gap = i ? "V62C0 62 -1 68 7 68C18 68 22 60 22 50S18 32 7 32C-1 32 0 38 0 38" : "";
-      b.type = "button"; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", "Fun fact " + (i + 1)); b.style.zIndex = 1;
-      b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100${knob}V100H0${gap}Z" fill="${tint[i % 4]}" stroke="#5a3450" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
-      const q = el("span", "qm", "?"), s = el("span", "", (f)); if (i) s.style.left = "26%"; b.append(q, s); b.onclick = () => { const o = b.classList.toggle("on"); b.setAttribute("aria-pressed", o); b.setAttribute("aria-label", o ? f : "Fun fact " + (i + 1)); if ($$(".piece.on").length === N) SCENE.rain(); }; $("#pieces").append(b); });
-    $("#pieces").style.gridTemplateColumns = `repeat(${N}, 1fr)`;
     player($("#deckplayer"));
+    // Someone pressed play inside Spotify's own player: Toffee puts his headphones on.
+    const tune = () => setTimeout(() => document.activeElement?.closest?.(".slot, #mpbox") && dog.listen(), 0); addEventListener("blur", tune); stop.push(() => removeEventListener("blur", tune));
   },
   "sound-lab"() { toy(); },
   contact() {
-    $("#copy").onclick = async e => { const s = $("span", e.currentTarget); try { await navigator.clipboard.writeText(A.email); s.textContent = "Copied!"; } catch { s.textContent = "Select it to copy"; } setTimeout(() => (s.textContent = "Copy email"), 2400); };
+    copier($("#copy"), A.email);
   },
 };
+
+const copier = (btn, email) => (btn.onclick = async () => { const s = $("span", btn); try { await navigator.clipboard.writeText(email); s.textContent = "Copied!"; } catch { s.textContent = "Select it to copy"; } setTimeout(() => (s.textContent = "Copy email"), 2400); });
+
+/* ---- Baked by Ace: a small photo album. Photos and captions come from data.js ---- */
+function bakery() {
+  const B = A.baking, L = B.photos.filter(p => p.src).map(p => ({ ...p, caption: (p.caption || "").replace(/[‘’]/g, "'") })), N = L.length, ph = $("#bakes"), day = new Date(), today = N ? Math.floor((Date.UTC(day.getFullYear(), day.getMonth(), day.getDate())) / 864e5) % N : 0, key = [day.getFullYear(), day.getMonth(), day.getDate()].join("-");
+  $("#bakeintro").textContent = B.intro; $("#bakelearn").textContent = B.learning; const m = $("#bakemail"); m.textContent = B.email; m.href = "mailto:" + B.email; $("#bakeask").href = "mailto:" + B.email + "?subject=" + encodeURIComponent(B.subject); copier($("#bakecopy"), B.email);
+  if (!N) { ph.classList.add("none"); $("#pick").hidden = true; A.bakery.forEach(b => { const n = pic("button", "treat", b.icon, el("span", "", b.name), el("small", "", b.note || "")); n.onclick = () => { again(n, "nom", 650); SCENE.lift(...mid(n), 4); }; $("#treats").append(n); }); bakes = null; return; }
+  $("#treats").remove();
+  const frame = $("#bakeframe"), dots = $("#bakedots"), count = $("#bakecount"), box = $("#bakebig"), bigImg = $("img", box), bigCap = $("figcaption", box); const stack = $(".stack"); let at = 0, picked = load("ace-pick") === key;
+  const fill = (img, p, big) => { img.src = p.src; img.alt = p.alt || p.caption; if (!big) img.style.objectPosition = p.focus || "50% 50%"; };
+  const cards = L.map((p, i) => { const b = el("button", "bake"), img = el("img"), cap = el("span", "cap", p.caption); b.type = "button"; b.setAttribute("aria-label", p.caption + ". Open a larger photo"); if (i > 1) img.loading = "lazy"; img.decoding = "async"; img.draggable = false; fill(img, p); const fit = () => { if (img.naturalWidth) { n.shape = Math.max(.75, Math.min(1.8, img.naturalWidth / img.naturalHeight)); b.style.setProperty("--r", n.shape); if (i === at) stack.style.setProperty("--r", n.shape); } }, n = p; img.addEventListener("load", fit); fit(); b.append(img, cap); const st = el("span", "pickbadge"); st.innerHTML = ART.icon("paw"); st.append("Toffee’s pick"); st.hidden = true; b.append(st); frame.append(b); return b; });
+  if (N <= 10) L.forEach((p, i) => { const d = el("button"); d.type = "button"; d.setAttribute("aria-label", "Photo " + (i + 1) + ": " + p.caption); d.onclick = () => show(i); dots.append(d); });
+  function show(i, chosen) {
+    const old = at; at = (i + N) % N; if (chosen) { picked = true; save("ace-pick", key); }
+    cards.forEach((n, k) => { n.classList.toggle("on", k === at); n.classList.toggle("left", k !== at && (k === old ? i > old : k < at)); n.tabIndex = k === at ? 0 : -1; n.setAttribute("aria-hidden", k !== at); $(".pickbadge", n).hidden = !(picked && k === today); });
+    if (L[at].shape) stack.style.setProperty("--r", L[at].shape);
+    if (cards[at].firstChild.loading === "lazy") cards[at].firstChild.loading = "eager"; const nx = cards[(at + 1) % N].firstChild; nx.loading = "eager";
+    [...dots.children].forEach((d, k) => d.setAttribute("aria-current", k === at)); count.textContent = at + 1 + " of " + N; if (box.open) { fill(bigImg, L[at], true); bigCap.textContent = L[at].caption; }
+  }
+  // drag or swipe sideways; a clean tap opens the photo
+  const swipe = (n, tap) => { let x0 = null, y0, moved; n.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; moved = false; }); n.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - y0)) { moved = true; show(at + (dx < 0 ? 1 : -1)); } }); n.addEventListener("pointercancel", () => (x0 = null)); n.addEventListener("click", e => { if (moved) { moved = false; return; } tap?.(e); }); };
+  const enlarge = () => { fill(bigImg, L[at], true); bigCap.textContent = L[at].caption; box.showModal(); };
+  swipe(frame, enlarge); swipe($("figure", box));
+  const keys = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); const f = frame.contains(document.activeElement); show(at + d); if (f) cards[at].focus({ preventScroll: true }); };
+  $("#album").addEventListener("keydown", keys); box.addEventListener("keydown", keys);
+  $$("[data-turn]").forEach(b => (b.onclick = () => show(at + +b.dataset.turn))); $(".close", box).onclick = () => box.close(); box.addEventListener("click", e => { if (e.target === box) box.close(); }); box.addEventListener("close", () => cards[at].focus({ preventScroll: true }));
+  if (N < 2) $$("[data-turn],#bakedots,#bakecount").forEach(b => (b.hidden = true));
+  bakes = { show, today: () => today, note: t => ($("#picknote").textContent = t) }; $("#pick").onclick = () => dog.pick(); show(0);
+}
 
 /* ---- Spotify: the original playlist, through Spotify's own player ---- */
 function player(box) {
@@ -181,8 +168,8 @@ function player(box) {
   const f = el("iframe"); f.src = A.spotify; f.title = "Acelynn’s On Repeat playlist on Spotify"; f.width = "100%"; f.height = "352"; f.loading = "lazy"; f.allow = "clipboard-write; encrypted-media; fullscreen; picture-in-picture"; box.append(f);
 }
 const mp = $("#mp"), mpBtn = $("#mpbtn");
-mpBtn.onclick = () => { if (current === "interests" && !mp.classList.contains("open")) { $(".music").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); again($(".music"), "glow", 900); return; }
-  const o = mp.classList.toggle("open"); mpBtn.setAttribute("aria-expanded", o); $("#mppanel").inert = !o; if (o) player($("#mpbox")); };
+mpBtn.onclick = () => { if (current === "interests" && !mp.classList.contains("open")) { $(".music").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); again($(".music"), "glow", 900); dog.listen(); return; }
+  const o = mp.classList.toggle("open"); mpBtn.setAttribute("aria-expanded", o); $("#mppanel").inert = !o; if (o) { player($("#mpbox")); dog.listen(); } };
 $("#mppanel").inert = true;
 
 /* ---- Sound Lab toy: blend four sounds by moving around ---- */
@@ -212,6 +199,9 @@ function toy() {
 function mount() { stop.forEach(f => f()); stop = []; const q = reading(current); SCENE.setQuiet(q, current); root.dataset.quiet = q ? "1" : "0"; dog.show(); $$("#nav a").forEach(a => a.dataset.go === parent(current) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); if (single) $$("a[href$='.html']", view).forEach(a => (a.href = "#" + nameOf(a.getAttribute("href")))); icons(document); mounts[current]?.(); }
 label(); if (calm) setCalm(true); else setCalm(false);
 if (single && location.hash.slice(1) && pages.includes(location.hash.slice(1))) { current = root.dataset.page = location.hash.slice(1); view.innerHTML = templates[current].innerHTML; document.title = templates[current].dataset.title; }
-mount(); 
+mount();
+// A link such as interests.html#bakery opens at that section, once fonts and photos have settled.
+const jump = () => { const n = location.hash.length > 1 && !pages.includes(location.hash.slice(1)) && document.getElementById(location.hash.slice(1)); if (n && view.contains(n)) n.scrollIntoView({ block: "start" }); };
+if (!single && location.hash) { let moved = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, () => (moved = true), { once: true, passive: true })); jump(); document.fonts?.ready.then(() => moved || jump()); }
 window.SITE = { show, dog };
 })();
