@@ -141,7 +141,7 @@ function bakery() {
   $("#treats").remove();
   const frame = $("#bakeframe"), dots = $("#bakedots"), count = $("#bakecount"), box = $("#bakebig"), bigImg = $("img", box), bigCap = $("figcaption", box); const stack = $(".stack"); let at = 0, picked = load("ace-pick") === key;
   const fill = (img, p, big) => { img.src = p.src; img.alt = p.alt || p.caption; if (!big) img.style.objectPosition = p.focus || "50% 50%"; };
-  const cards = L.map((p, i) => { const b = el("button", "bake"), img = el("img"), cap = el("span", "cap", p.caption); b.type = "button"; b.setAttribute("aria-label", p.caption + ". Open a larger photo"); if (i > 1) img.loading = "lazy"; img.decoding = "async"; img.draggable = false; fill(img, p); const fit = () => { if (img.naturalWidth) { n.shape = Math.max(.75, Math.min(1.8, img.naturalWidth / img.naturalHeight)); b.style.setProperty("--r", n.shape); if (i === at) stack.style.setProperty("--r", n.shape); } }, n = p; img.addEventListener("load", fit); fit(); b.append(img, cap); const st = el("span", "pickbadge"); st.innerHTML = ART.icon("paw"); st.append("Toffee’s pick"); st.hidden = true; b.append(st); frame.append(b); return b; });
+  const cards = L.map((p, i) => { const b = el("button", "bake"), img = el("img"), cap = el("span", "cap", p.caption); cap.style.setProperty("--n", p.caption.length); b.type = "button"; b.setAttribute("aria-label", p.caption + ". Open a larger photo"); if (i > 1) img.loading = "lazy"; img.decoding = "async"; img.draggable = false; fill(img, p); const fit = () => { if (img.naturalWidth) { n.shape = Math.max(.75, Math.min(1.8, img.naturalWidth / img.naturalHeight)); b.style.setProperty("--r", n.shape); if (i === at) stack.style.setProperty("--r", n.shape); } }, n = p; img.addEventListener("load", fit); fit(); b.append(img, cap); const st = el("span", "pickbadge"); st.innerHTML = ART.icon("paw"); st.append("Toffee’s pick"); st.hidden = true; b.append(st); if (p.badge) { const s = el("span", "sticker"); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.700.8-5 4.600 1.400 6.700-6-3.400-6 3.400 1.400-6.700-5-4.600 6.700-.8z"/></svg>'; s.append(p.badge); b.append(s); b.setAttribute("aria-label", p.caption + ", " + p.badge + ". Open a larger photo"); } frame.append(b); return b; });
   if (N <= 10) L.forEach((p, i) => { const d = el("button"); d.type = "button"; d.setAttribute("aria-label", "Photo " + (i + 1) + ": " + p.caption); d.onclick = () => show(i); dots.append(d); });
   function show(i, chosen) {
     const old = at; at = (i + N) % N; if (chosen) { picked = true; save("ace-pick", key); }
@@ -158,7 +158,7 @@ function bakery() {
   $("#album").addEventListener("keydown", keys); box.addEventListener("keydown", keys);
   $$("[data-turn]").forEach(b => (b.onclick = () => show(at + +b.dataset.turn))); $(".close", box).onclick = () => box.close(); box.addEventListener("click", e => { if (e.target === box) box.close(); }); box.addEventListener("close", () => cards[at].focus({ preventScroll: true }));
   if (N < 2) $$("[data-turn],#bakedots,#bakecount").forEach(b => (b.hidden = true));
-  bakes = { show, today: () => today, note: t => ($("#picknote").textContent = t) }; $("#pick").onclick = () => dog.pick(); show(0);
+  bakes = { show, today: () => today, name: L[today].caption, note: t => ($("#picknote").textContent = t) }; $("#pick").onclick = () => dog.pick(); show(0);
 }
 
 /* ---- Spotify: the original playlist, through Spotify's own player ---- */

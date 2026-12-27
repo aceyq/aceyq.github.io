@@ -45,6 +45,7 @@ window.ACE = {
   /* ---------- BAKED BY ACE ----------
      To add a photo: put it in assets/img/baking, then copy the example line into photos.
      caption  what it is, written on the Polaroid
+     badge    optional. A small sticker on the photo, like "signature"
      alt      a short description for people who can't see the photo
      focus    optional. Very tall or wide photos are trimmed slightly. This says which part to keep,
               like "50% 30%" (left-right, top-bottom). The enlarged photo always shows everything.
@@ -57,13 +58,13 @@ window.ACE = {
     email: "aceslilloaf@gmail.com",
     subject: "Baking Inquiry",
     photos: [
-      { src: "assets/img/baking/chocolate-chip-cookies.webp", caption: "chocolate chip cookies", alt: "Chocolate chip cookies in an open white bakery box", focus: "50% 100%" },
-      { src: "assets/img/baking/apple-pie.webp", caption: "apple pie", alt: "A whole apple pie with a golden lattice crust", focus: "50% 60%" },
-      { src: "assets/img/baking/smores-cookies.webp", caption: "s’mores cookies", alt: "Six cookies with melted marshmallow and chocolate chips on a cooling rack" },
-      { src: "assets/img/baking/cheesecake-bars.webp", caption: "cheesecake bars", alt: "Cheesecake bars with a cinnamon-colored topping, one held up to show its layers", focus: "50% 45%" },
-      { src: "assets/img/baking/sprinkle-cookies.webp", caption: "white chocolate sprinkle cookies", alt: "Six cookies with white chocolate chips and colorful sprinkles on a cooling rack" },
-      { src: "assets/img/baking/crumble.webp", caption: "crumble, fresh from the oven", alt: "A square pan of golden crumble with glossy filling bubbling up at the edges", focus: "50% 55%" },
-      { src: "assets/img/baking/loaf.webp", caption: "a fresh-baked loaf", alt: "A golden loaf with a cracked top, still in its pan" },
+      { src: "assets/img/baking/chocolate-chip-cookies.webp", caption: "brown butter chocolate chip cookies", alt: "Brown butter chocolate chip cookies in an open white bakery box", focus: "50% 100%" },
+      { src: "assets/img/baking/apple-pie.webp", caption: "classic lattice apple pie", alt: "A whole apple pie with a golden lattice crust", focus: "50% 60%" },
+      { src: "assets/img/baking/smores-cookies.webp", caption: "s’mores cookies", badge: "signature", alt: "Six s’mores cookies with melted marshmallow and chocolate chips on a cooling rack" },
+      { src: "assets/img/baking/cheesecake-bars.webp", caption: "churro cheesecake bars", alt: "Churro cheesecake bars with a cinnamon-colored topping, one held up to show its layers", focus: "50% 45%" },
+      { src: "assets/img/baking/sprinkle-cookies.webp", caption: "birthday cake cookies", alt: "Six birthday cake cookies with white chocolate chips and colorful sprinkles on a cooling rack" },
+      { src: "assets/img/baking/crumble.webp", caption: "peach crumble", alt: "A square pan of golden peach crumble with glossy filling bubbling up at the edges", focus: "50% 55%" },
+      { src: "assets/img/baking/loaf.webp", caption: "banana bread", alt: "A golden loaf of banana bread with a cracked top, still in its pan" },
     ],
   },
 
@@ -134,7 +135,8 @@ window.ACE = {
     fetch: ["Got it! Again?", "I brought it back!", "Did you see that catch?"],
     panda: "Oh! This is my friend. She’s shy.",
     thinking: "Sniff sniff… hmm…",
-    picks: ["This one’s my favorite today!", "Excellent choice, if I do say so myself.", "Five paws out of five!", "Fresh from Ace’s kitchen ♡", "I supervised the baking!", "For humans only, unfortunately…"],
+    // {dessert} becomes the caption of today’s photo.
+    picks: ["My favorite today: {dessert}!", "Five paws out of five for the {dessert}!", "Fresh from Ace’s kitchen: {dessert} ♡", "I supervised the {dessert}!", "Today I’m dreaming about {dessert}…", "Today’s pick: {dessert}. For humans only, unfortunately…"],
     // number of pets: what he says when he gets there
     milestones: { 7: "Best friend unlocked!", 25: "A flower crown? For me?!", 50: "Zoomies!!!", 100: "100 pets! I’m royalty now" },
   },

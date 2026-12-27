@@ -115,7 +115,7 @@ window.makeToffee = ({ $, el, ART, SCENE, A, save, load, state, go, gallery }) =
     if (throws % 3 === 0) { const p = $("#pal"); p.innerHTML = ART.icon("panda"); p.hidden = false; void p.offsetWidth; p.classList.add("on"); say(T.panda, 3600); await wait(3400).finally(() => { p.classList.remove("on"); setTimeout(() => (p.hidden = true), 400); }); }
     await wait(1200);
   });
-  const pick = () => { const g = gallery(), today = g.today(), done = () => { g.show(today, true); g.note(any(T.picks)); }; if (box.hidden) return done();
+  const pick = () => { const g = gallery(), today = g.today(), done = () => { g.show(today, true); g.note(any(T.picks).replace("{dessert}", g.name)); }; if (box.hidden) return done();
     // He hops up beside the Polaroid, so the photo and his opinion are on screen together.
     act(async () => {
       const album = $("#album"), b0 = album.getBoundingClientRect(), low = b0.bottom + 74 - innerHeight, by = low > 0 ? low : b0.top < 90 ? b0.top - 90 : 0;
@@ -123,7 +123,7 @@ window.makeToffee = ({ $, el, ART, SCENE, A, save, load, state, go, gallery }) =
       const b = album.getBoundingClientRect(), tx = b.left - 6, ty = b.bottom + scrollY - DH + 8; pose = "wag"; await wait(calm() ? 0 : 250); await move(tx, ty, { ms: 620, arc: 30 }); dir = 1;
       const low2 = () => (bubAt = y - scrollY + DH + 6);
       if (!calm()) { pose = "sniff"; low2(); say(T.thinking, 1500); await wait(500); dir = -1; await wait(500); dir = 1; await wait(500); }
-      const line = any(T.picks); g.show(today, true); g.note(""); pose = "happy"; low2(); say(line, 3800); SCENE.lift(...at(), 4); await wait(3800); }); };
+      const line = any(T.picks).replace("{dessert}", g.name); g.show(today, true); g.note(""); pose = "happy"; low2(); say(line, 3800); SCENE.lift(...at(), 4); await wait(3800); }); };
 
   /* ---- his little menu ---- */
   const VIEWS = {
