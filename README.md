@@ -1,29 +1,35 @@
-# acelynn qiao · personal site
+# Acelynn Qiao, personal site
 
-personal portfolio & about page. hosted on github pages at [aceyq.github.io](https://aceyq.github.io).
+Live at [aceyq.github.io](https://aceyq.github.io). Vanilla HTML, CSS and JavaScript. No frameworks or build tools.
 
-built with vanilla html, css, and js — no frameworks, no build tools, just vibes.
+## Change your interests, facts and playlist
 
-## structure
+Open `assets/data.js`. Edit the words between the quotes and save. Lines with empty text (`""`) stay hidden until you fill them in.
 
-```
-acelynn-site/
-├── index.html        # home / landing
-├── about.html        # about me
-├── style.css         # all styles
-├── script.js         # animations (fireflies, dog, rotating text)
-└── Acelynn_Qiao_Resume.pdf   # resume (add this yourself)
-```
+## Add photos
 
-## local dev
+1. Remove the location data from the photo.
+2. Put it in `assets/img`.
+3. Add a line to `photos` in `assets/data.js`. The first one goes on the About page. The rest become a photo wall on Interests.
 
-just open `index.html` in your browser — or use the live server extension in vs code for hot reload.
+## Where things are
 
-## to update
+| File | What it is |
+| --- | --- |
+| `index.html` | Home, with the trading card |
+| `about.html`, `experience.html`, `projects.html`, `interests.html`, `contact.html` | One file per page |
+| `repeat-signal.html`, `sound-lab.html`, `bike-share.html` | One case study per page, linked from Projects |
+| `assets/data.js` | Everything you'll update often |
+| `assets/style.css` | Colors for day and night are at the top |
+| `assets/art.js` | Pixel icons and Toffee |
+| `assets/scene.js` | Sky, trees, petals, sparkles |
+| `assets/site.js` | Page changes, card tilt and flip, Toffee, music player |
+| `Acelynn_Qiao_Resume.pdf` | Your resume. Every Resume button opens this file in a new tab. To update it, replace the file and keep the same name |
 
-1. edit the files
-2. `git add .`
-3. `git commit -m "your message"`
-4. `git push`
+To preview: open `index.html` in a browser. To add a case study, copy `bike-share.html`, change the words, and link it from `projects.html`.
 
-github pages auto-deploys from the `main` branch. changes go live in ~30 seconds.
+Toffee can be hidden with the button in the footer. The choice is remembered. He only appears on Home and Interests.
+
+Numbers in the case studies come from the project repositories, checked December 26, 2026. If a project changes, update its page.
+
+Fonts (Plus Jakarta Sans, Cherry Bomb One, DotGothic16) are under the SIL Open Font License.

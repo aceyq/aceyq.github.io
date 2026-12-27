@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-page="interests" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interests | Acelynn Qiao</title>
+<meta name="description" content="Acelynn Qiao is a data science senior at UC San Diego, graduating June 2027. See data science and product analytics projects, case studies, experience and resume."><meta property="og:title" content="Interests | Acelynn Qiao"><meta property="og:description" content="Data science senior at UC San Diego, graduating June 2027. Case studies, experience and resume."><meta property="og:image" content="https://aceyq.github.io/assets/img/share.jpg"><meta property="og:url" content="https://aceyq.github.io/interests.html"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("ace-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to the page</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="bar"><div class="barin"><a class="brand" href="index.html">Acelynn Qiao</a>
+<nav aria-label="Main"><ul id="nav"><li><a href="index.html" data-go="home">Home</a></li><li><a href="about.html" data-go="about">About</a></li><li><a href="experience.html" data-go="experience">Experience</a></li><li><a href="projects.html" data-go="projects">Projects</a></li><li><a href="interests.html" data-go="interests" aria-current=page>Interests</a></li><li><a href="Acelynn_Qiao_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume, opens a PDF in a new tab">Resume</a></li><li><a href="contact.html" data-go="contact">Contact</a></li></ul></nav>
+<div class="tools2"><div id="mp"><button id="mpbtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="mppanel" aria-label="My music" title="My music"><i class="disc"></i></button><div id="mppanel" class="win"><header>On repeat</header><div class="pad" id="mpbox"></div></div></div><button class="icon-btn" id="theme" type="button"><i></i></button><button class="icon-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></div>
+<main id="view" tabindex="-1">
+<div class="head"><h1>Things I love</h1></div>
+<div class="room lead">
+  <section class="win w3"><header><i data-icon="dance"></i>Dance</header><div class="pad left"><h2>Dancing since age three</h2><p>I love performing, teaching, and the community that comes with it. As a dance coordinator for KOTX at UCSD, I teach choreography and help run rehearsals for more than 100 members. I also learn choreography for k-pop covers.</p></div></section>
+  <section class="win w3"><div class="pad shop"><div class="awning"></div><p class="signb" id="shopsign"></p><p class="shopsay">I test my own recipes here, and I’m learning cake decorating at my part-time job at 85°C Bakery Cafe.</p><div class="case" id="treats"></div></div></section>
+</div>
+<section class="win blue" style="margin-top:26px"><header><i data-icon="music"></i>Currently listening</header><div class="music">
+  <div class="tapeart"><div class="vinyl"></div></div>
+  <div><h2>My songs on repeat</h2><p class="names" id="listening" style="justify-content:flex-start;margin:12px 0 14px"></p><div class="slot" id="deckplayer"></div></div>
+</div></section>
+<div class="room">
+  <section class="win cr"><header><i data-icon="puzzle"></i>Finish the puzzle</header><div class="pad" style="justify-content:center"><p>I get completely absorbed in puzzles. This one is quick: tap all three pieces.</p><div class="pieces" id="pieces"></div></div></section>
+  <section class="win"><header><i data-icon="star"></i>Watching</header><div class="pad"><div class="tv"><div class="screen" id="tv" aria-live="polite"></div><button class="dial" id="dial" type="button" aria-label="Change the channel"><i></i></button><span class="vents"></span></div><div class="names" id="shows"></div></div></section>
+  <section class="win blue"><header><i data-icon="gamepad"></i>Playing</header><div class="pad" style="justify-content:center"><div class="console"><div class="screen" id="game" aria-live="polite"></div><div class="keys"><span class="dpad"></span><span class="ab"><button type="button" id="btnb" aria-label="Previous game">B</button><button type="button" id="btna" aria-label="Next game">A</button></span></div></div><div class="names" id="games"></div></div></section>
+</div>
+<section id="wallbox" hidden><h2 class="sub">Photos</h2><div class="wall" id="wall"></div></section>
+<section><h2 class="sub">Favorite artists</h2><ul class="vibes" id="artists"></ul></section>
+<div class="pandaspot"><button id="panda" type="button" aria-label="Something fluffy is hiding here"><i data-icon="panda"></i></button><span id="pandasay" aria-live="polite">You found me! Shhh</span>
+<section class="board"><h2>On my board right now</h2><ul id="now"></ul></section></div>
+<details class="win more"><summary><i data-icon="boba"></i><span>A few more little things</span></summary><div class="pad"><div id="deck"></div><div class="grid2"><div><h3 id="foodtitle"></h3><ul class="menu" id="foods"></ul></div><div><h3>Always down for a drink</h3><div class="cups" id="cups"></div></div></div></div></details></main>
+<footer><div class="foot"><span>Made with ♡ by Acelynn</span><p><a href="mailto:acelynnq036@gmail.com">Email</a><a href="https://www.linkedin.com/in/acelynn-qiao" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/aceyq" target="_blank" rel="noopener">GitHub</a></p><p class="opts"><button id="calm" type="button" aria-pressed="true">Turn animations off</button><button id="dogtoggle" type="button">Hide Toffee</button></p></div></footer>
+<div id="dogbox"><button id="dog" type="button" aria-label="Pet Toffee"><canvas></canvas><i id="hat" hidden></i></button><i class="zz">z</i><i class="zz">z</i><span id="tag" aria-hidden="true">Toffee</span><span id="bubble" role="status"></span><button id="bone" type="button" aria-label="Give Toffee a dog biscuit"></button></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="assets/data.js"></script>
+<script src="assets/art.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
