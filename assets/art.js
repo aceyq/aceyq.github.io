@@ -47,6 +47,13 @@ hat:["   kkkkkk   ","  kwwwwwwk  "," kwwwwwwwwk ","kwwwkwwkwwwk","kwwwkwwkwwwk",
 flame:["     k      ","    kek     ","    keek    ","  k keeek   "," kekkeeeek  "," keekeyyeek "," keeeyyyyek "," keeyyywyek ","  keyywyyk  ","   kkkkkk   "],
 ball:["   kkkkkk   ","  kgggggwk  "," kgggggwggk ","kgggggwggggk","kggggwgggggk","kwwwwggggggk","kggggggggwwk","kgggggggwggk","kggggggwgggk"," kggggwgggk ","  kgggwggk  ","   kkkkkk   "],
 flower:["   kkkkk    ","  kpppppk   "," kkppsppkk  ","kppsyyyspppk","kpppyyyppppk"," kkpppppkk  ","  kppkppk   ","   kkgkk    ","    kgkgk   ","    kggk    ","    kgk     ","     k      "],
+water:["            ","            ","   b    b   ","    b  b    ","  kkkkkkkk  "," kbbbwbbbbk "," kbwbbbbbbk ","kpppppppppk ","kppswwsppppk","kpppppppppk "," kkkkkkkkk  "],
+brush:["            "," kkkkkkkk   ","kttttttttk  ","kttttttttkkk","kttttttttnnk"," kkkkkkkkkk ","  w w w w   ","  w w w w   ","  w w w w   "],
+butterfly:["            "," kkk k k kk ","kbbbk k kbbk","kbwbbkkbbwbk","kbbbbkkbbbbk"," kbbbkkbbbk ","  kllkkllk  "," klwlkklwlk "," klllk klllk","  kkk   kkk "],
+bush:["     kk     ","   kkggkk   ","  kggggpgkk ","  kgwgggggk "," kggggggggkk","kggpggggwggk","kgggggggggggk"," kggwggpgggk","kggggggggggk","kgpgggggwggk","kkggggggggkk"," kkkkkkkkkk "],
+envelope:["            ","kkkkkkkkkkkk","kyyyyyyyyyyk","kkyyyyyyyykk","kykyyyyyykyk","kyykysspkyyk","kyyyksskyyyk","kyyyykkyyyyk","kyyyyyyyyyyk","kyyyyyyyyyyk","kkkkkkkkkkkk"],
+badge:["   kkkkkk   ","  kyyyyyyk  "," kyywwwwyyk ","kyywsswsswyk","kyywssssswyk","kyywwssswyyk"," kyywwswyyk ","  kyyyyyyk  ","   kkkkkk   ","   ksskssk  ","   ksk ksk  "],
+bow:["            ","            ","kkk      kkk","kbbkk  kkbbk","kbbbbkkbbbbk","kbbbbbbbbbbk","kbbbbkkbbbbk","kbbkk  kkbbk","kkk      kkk"],
 panda:["  kk      kk  "," kwwk    kwwk "," kwaakkkkaawk "," kaaaaaaaaaak ","kaawwaaaawwaak","kaawkaaaakwaak","kawwaakkaawwak","kwwaawkkwaawwk"," kwwawwwwawwk ","  kkwwpswwkk  ","    kkkkkk    "],
 };
 const D = { o:"#6b3d2e", g:"#f3b562", l:"#ffe3ae", d:"#d58f42", k:"#33202a", p:"#ff7fa5", r:"#ff6f9f", w:"#fffaf2" };
@@ -76,5 +83,5 @@ const svg = name => {
   rows.forEach((r, j) => { for (let i = 0; i < r.length;) { const ch = r[i]; let n = 1; while (r[i + n] === ch) n++; if (C[ch]) o += `<path fill="${C[ch]}" d="M${i} ${j}h${n}v1h-${n}z"/>`; i += n; } });
   return `<svg class="px" viewBox="${(w - s) / 2} ${(h - s) / 2} ${s} ${s}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`;
 };
-window.ART = { icon: svg, dog: Object.fromEntries(Object.entries(F).map(([k, v]) => [k, draw(v, D)])), icons: Object.keys(P) };
+window.ART = { rows: F, paint: draw, icon: svg, dog: Object.fromEntries(Object.entries(F).map(([k, v]) => [k, draw(v, D)])), icons: Object.keys(P) };
 })();

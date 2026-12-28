@@ -36,7 +36,7 @@ async function getPage(name) {
 async function show(name) {
   const mine = ++token; let p;
   try { p = await getPage(name); } catch { location.href = name === "home" ? "index.html" : name + ".html"; return; }
-  SCENE.wipe(() => { if (mine !== token) return; view.innerHTML = p.html; document.title = p.title; current = root.dataset.page = name; scrollTo(0, 0); mount(); view.focus({ preventScroll: true }); if (!calm) view.animate([{ opacity: 0 }, { opacity: 1 }], 220); const f = then; then = null; f?.(); });
+  SCENE.wipe(() => { if (mine !== token) return; view.innerHTML = p.html; document.title = p.title; current = root.dataset.page = name; document.querySelector("#ks")?.close(); scrollTo(0, 0); mount(); view.focus({ preventScroll: true }); if (!calm) view.animate([{ opacity: 0 }, { opacity: 1 }], 220); const f = then; then = null; f?.(); });
 }
 document.addEventListener("click", e => {
   const a = e.target.closest("a"); if (a?.target) closeMenu(); if (e.defaultPrevented) return;
@@ -58,7 +58,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 
 /* ---- Toffee: his code is in toffee.js ---- */
 function go(name, after) { if (name === current) return after?.(); then = after; if (single) location.hash = name; else { history.pushState({ name }, "", name === "home" ? "index.html" : name + ".html"); show(name); } }
-const dog = makeToffee({ $, el, ART, SCENE, A, save, load, go, gallery: () => bakes, state: { get page() { return current; }, get calm() { return calm; } } });
+let reveal = null; const dog = makeToffee({ $, el, ART, SCENE, A, save, load, go, gallery: () => bakes, reveal: again => (reveal ||= makeKeepsake({ $, el, ART, A, tilt, calm: () => calm }))(again), state: { get page() { return current; }, get calm() { return calm; } } });
 
 /* ---- secret: type "ace" ---- */
 let typed = "";
@@ -66,8 +66,8 @@ addEventListener("keydown", e => { typed = (typed + e.key.toLowerCase()).slice(-
 document.addEventListener("pointerdown", e => { const b = e.target.closest(".btn,.flip,.icon-btn,.treat,.cup,.names button,.ab button,.dial,.q summary"); if (b) SCENE.burst(e.clientX, e.clientY, 7); });
 
 /* ---- 3D tilt used by the big card and the project cards ---- */
-function tilt(stage, card, { max = 16, idle = false, flip = false } = {}) {
-  let tx = 50, ty = 50, x = 50, y = 50, on = 0, go = 0, rot = 0, want = 0, live = true, hot = false, last = 0, vel = 0;
+function tilt(stage, card, { max = 16, idle = false, own = stop } = {}) {
+  let tx = 50, ty = 50, x = 50, y = 50, on = 0, go = 0, rot = 0, want = 0, live = true, hot = false, last = 0, vel = 0, seen = 0;
   const move = e => { const b = stage.getBoundingClientRect(); tx = Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)); ty = Math.max(0, Math.min(100, (e.clientY - b.top) / b.height * 100)); hot = true; go = 1; if (idle && !calm && Math.random() < .12) SCENE.burst(e.clientX, e.clientY, 1); };
   const leave = () => { hot = false; tx = ty = 50; go = 0; };
   stage.addEventListener("pointermove", move); stage.addEventListener("pointerleave", leave); stage.addEventListener("pointercancel", leave);
@@ -77,14 +77,14 @@ function tilt(stage, card, { max = 16, idle = false, flip = false } = {}) {
     const k = hot ? .16 : .06; x += (tx - x) * k; y += (ty - y) * k; on += (go - on) * .1;
     if (calm) { rot = want; vel = 0; } else { vel = (vel + (want - rot) * .035) * .82; rot += vel; }
     const m = calm ? 0 : hot ? max : max * .55, s = card.style;
-    if (Math.abs(x - last) + Math.abs(on) + Math.abs(vel) < .002) return; last = x;
+    if (Math.abs(x - last) + Math.abs(on) + Math.abs(vel) + Math.abs(rot - seen) < .002) return; last = x; seen = rot;
     const back = Math.cos(rot * Math.PI / 180) < 0;
     s.setProperty("--mx", (back ? 100 - x : x) + "%"); s.setProperty("--my", y + "%"); s.setProperty("--on", on.toFixed(3));
     s.setProperty("--px", ((x - 50) / 50).toFixed(3)); s.setProperty("--py", ((y - 50) / 50).toFixed(3));
     s.setProperty("--d", (Math.hypot(x - 50, y - 50) / 50).toFixed(3));
     s.transform = `rotateX(${((50 - y) / 50 * m).toFixed(2)}deg) rotateY(${((x - 50) / 50 * m + rot).toFixed(2)}deg)`;
   };
-  requestAnimationFrame(run); stop.push(() => (live = false));
+  requestAnimationFrame(run); own.push(() => (live = false));
   return { turn() { want += 180; return (want / 180) % 2 === 1; } };
 }
 
@@ -126,6 +126,10 @@ const mounts = {
     const tune = () => setTimeout(() => document.activeElement?.closest?.(".slot, #mpbox") && dog.listen(), 0); addEventListener("blur", tune); stop.push(() => removeEventListener("blur", tune));
   },
   "sound-lab"() { toy(); },
+  "repeat-signal"() {
+    const box = $("#rsviz"), tabs = $$(".vtab", box), rows = $$("li", box);
+    tabs.forEach(b => (b.onclick = () => { tabs.forEach(n => n.setAttribute("aria-pressed", n === b)); b.dataset.v.split("|").forEach((v, i) => { const [w, lo, hi] = v.split(" "), n = $("i", rows[i]); n.style.setProperty("--w", w + "%"); n.style.setProperty("--lo", lo + "%"); n.style.setProperty("--hi", hi + "%"); $("b", rows[i]).textContent = w + "%"; }); }));
+  },
   contact() {
     copier($("#copy"), A.email);
   },

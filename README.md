@@ -48,3 +48,20 @@ Toffee can be hidden with the button in the footer. The choice is remembered. He
 Numbers in the case studies come from the project repositories, checked December 26, 2026. If a project changes, update its page.
 
 Fonts (Plus Jakarta Sans, Cherry Bomb One, Gaegu, DotGothic16) are under the SIL Open Font License.
+
+## Toffee
+
+| File | What it holds |
+|---|---|
+| `assets/data.js` | Everything he says, his answers about Ace, friendship levels, outfits, the tour stops and the card's text |
+| `assets/toffee.js` | How he moves, his menu and his games |
+| `assets/pup.js` | How he and his outfits are drawn. Turning around flips only this drawing |
+| `assets/keepsake.js` | The golden envelope and the friendship card |
+
+- Friendship progress, tricks and outfits are saved in the visitor's own browser (`ace-friend` and `ace-pets` in localStorage). Nothing is sent anywhere.
+- To see the last reward again while testing, open the browser console on the home page and run `localStorage.removeItem("ace-friend")` to start over.
+- The first time someone tries something is worth 10 points. The points for each level are under `levels` in `data.js`.
+
+## Keeping facts in step
+
+Repeat Signal is described in `repeat-signal.html`, `projects.html`, `index.html`, `about.html`, `experience.html` (skills) and in Toffee's answers in `data.js`. When the project changes, update all of them. The current text matches commit `38db422` of the project, from December 27, 2026.

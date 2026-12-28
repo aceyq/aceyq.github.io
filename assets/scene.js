@@ -90,7 +90,7 @@ function particles() {
   if (wipe) drawWipe();
 }
 const HUES = ["#fff3c9", "#ffffff", "#ffb6cd", "#f58ba5", "#b5dcfa"];
-const burst = (cx, cy, n = 18, kind) => { if (calm || quiet) return; for (let i = 0; i < n; i++) { const a = R() * 6.283, v = .5 + R() * 2.2, l = 14 + R() * 18; bits.push({ x: cx / px, y: cy / px, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .6, g: .06, l, m: l, c: kind === "heart" ? ["#ff6fa5", "#ff9dc4", "#ffd0e4"][i % 3] : HUES[i % 5], k: kind || (i % 5 ? "spark" : "heart") }); } };
+const burst = (cx, cy, n = 18, kind) => { if (calm || quiet) return; for (let i = 0; i < n; i++) { const a = R() * 6.283, v = .5 + R() * 2.2, l = 14 + R() * 18; bits.push({ x: cx / px, y: cy / px, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .6, g: .06, l, m: l, c: Array.isArray(kind) ? kind[i % kind.length] : kind === "heart" ? ["#ff6fa5", "#ff9dc4", "#ffd0e4"][i % 3] : HUES[i % 5], k: Array.isArray(kind) ? "spark" : kind || (i % 5 ? "spark" : "heart") }); } };
 /* hearts that drift up slowly, for petting */
 const lift = (cx, cy, n = 5) => { if (calm) return; for (let i = 0; i < n; i++) { const l = 26 + R() * 22; bits.push({ x: cx / px + (R() - .5) * 18, y: cy / px - R() * 4, vx: (R() - .5) * .3, vy: -.45 - R() * .4, g: 0, l, m: l, c: ["#e0475f", "#f58ba5", "#ffb6cd"][i % 3], k: "heart" }); } };
 const rain = colors => { for (let i = 0; i < 160; i++) { const l = 60 + R() * 70; bits.push({ x: R() * W, y: -R() * H * .5, vx: R() * .6 - .1, vy: .6 + R(), g: .012, l, m: l, c: (colors || ["#f794b4", "#ffcad9", "#b5dcfa", "#e0475f"])[i % (colors ? colors.length : 4)], k: i % 3 ? "petal" : "heart" }); } };
